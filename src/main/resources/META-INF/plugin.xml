@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.xiatree.agentguard</id>
     <name>Agent Guard &amp; MCP Inspector</name>
-    <version>1.0.0</version>
+    <version>2026.1.0</version>
     <vendor url="https://uy2010cctv.github.io/xiatree-ai-tools/">Xiatree Technology</vendor>
     <description><![CDATA[
         <p>Review AI Agent instructions and MCP configuration without leaving your IDE.</p>
@@ -13,7 +13,7 @@
         <p>Pro subscriptions and the official 30-day trial are managed by JetBrains Marketplace.
         Token counts and instruction drift checks are heuristic estimates.</p>
     ]]></description>
-    <change-notes><![CDATA[<p>1.0.0: Agent/MCP linting, scope-aware repository audits, token inventory and redacted reports.</p>]]></change-notes>
+    <change-notes><![CDATA[<p>2026.1.0: Agent/MCP linting, scope-aware repository audits, token inventory and redacted reports.</p>]]></change-notes>
     <idea-version since-build="242"/>
     <depends>com.intellij.modules.platform</depends>
     <!-- Freemium: optional=true keeps Free features available without an entitlement.
