@@ -1,0 +1,9 @@
+PASS: Kotlin lexical/package contracts: 24 files
+PASS: Descriptor supported schema + extension/class contracts: 8 references
+PASS: NOTICE: owner vendor email is not provided; XML email attribute is omitted rather than fabricated.
+PASS: SVG XML, safety and 40x40 icon contracts: passed
+PASS: Gradle/JDK/JUnit/CI configuration contracts: passed
+PASS: Licensing gates, code alignment and pinned certificate parsing: passed
+PASS: Shared security rule/vector consistency: 10 regex rules, 25 vectors passed in Python
+PASS: LIMITATION: Kotlin/JUnit execution, SDK semantic schema and Plugin Verifier still require JDK 21 / GitHub Actions.
+STATIC CONTRACTS PASSED

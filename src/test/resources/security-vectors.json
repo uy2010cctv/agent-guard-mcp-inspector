@@ -1,0 +1,232 @@
+[
+  {
+    "name": "OPENAI",
+    "path": "mcp.json",
+    "parts": ["{\"mcpServers\": {\"local\": {\"command\": \"node\", \"env\": {\"API_KEY\": \"sk-pr", "oj-aaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}}}"],
+    "expected": [
+      "SECRET_OPENAI"
+    ],
+    "absent": []
+  },
+  {
+    "name": "ANTHROPIC",
+    "path": "mcp.json",
+    "parts": ["{\"mcpServers\": {\"local\": {\"command\": \"node\", \"env\": {\"API_KEY\": \"sk-an", "t-aaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}}}"],
+    "expected": [
+      "SECRET_ANTHROPIC"
+    ],
+    "absent": []
+  },
+  {
+    "name": "GITHUB",
+    "path": "mcp.json",
+    "parts": ["{\"mcpServers\": {\"local\": {\"command\": \"node\", \"env\": {\"API_KEY\": \"ghp", "_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}}}"],
+    "expected": [
+      "SECRET_GITHUB"
+    ],
+    "absent": []
+  },
+  {
+    "name": "AWS",
+    "path": "mcp.json",
+    "parts": ["{\"mcpServers\": {\"local\": {\"command\": \"node\", \"env\": {\"API_KEY\": \"AKI", "AAAAAAAAAAAAAAAAA\"}}}}"],
+    "expected": [
+      "SECRET_AWS"
+    ],
+    "absent": []
+  },
+  {
+    "name": "SLACK",
+    "path": "mcp.json",
+    "parts": ["{\"mcpServers\": {\"local\": {\"command\": \"node\", \"env\": {\"API_KEY\": \"xox", "b-1234567890-abcdef\"}}}}"],
+    "expected": [
+      "SECRET_SLACK"
+    ],
+    "absent": []
+  },
+  {
+    "name": "STRIPE",
+    "path": "mcp.json",
+    "parts": ["{\"mcpServers\": {\"local\": {\"command\": \"node\", \"env\": {\"API_KEY\": \"sk_li", "ve_aaaaaaaaaaaaaaaaaaaaaaaa\"}}}}"],
+    "expected": [
+      "SECRET_STRIPE"
+    ],
+    "absent": []
+  },
+  {
+    "name": "BEARER",
+    "path": "mcp.json",
+    "text": "{\"mcpServers\": {\"local\": {\"command\": \"node\", \"env\": {\"API_KEY\": \"Bearer aaaaaaaaaaaaaaaaaaaaaaaa\"}}}}",
+    "expected": [
+      "SECRET_BEARER"
+    ],
+    "absent": []
+  },
+  {
+    "name": "generic password",
+    "path": "mcp.json",
+    "text": "{\"password\":\"a-sensitive-value\"}",
+    "expected": [
+      "SECRET_GENERIC"
+    ],
+    "absent": []
+  },
+  {
+    "name": "valid environment",
+    "path": "mcp.json",
+    "text": "{\"env\":{\"API_KEY\":\"${OPENAI_API_KEY}\"}}",
+    "expected": [],
+    "absent": [
+      "SECRET_GENERIC",
+      "EMPTY_ENV"
+    ]
+  },
+  {
+    "name": "empty environment reference",
+    "path": "mcp.json",
+    "text": "{\"env\":{\"API_KEY\":\"${}\"}}",
+    "expected": [
+      "EMPTY_ENV"
+    ],
+    "absent": [
+      "SECRET_GENERIC"
+    ]
+  },
+  {
+    "name": "empty secret",
+    "path": "mcp.json",
+    "text": "{\"env\":{\"API_KEY\":\"\"}}",
+    "expected": [
+      "EMPTY_ENV"
+    ],
+    "absent": []
+  },
+  {
+    "name": "escaped secret key",
+    "path": "mcp.json",
+    "text": "{\"api\\u005fkey\":\"a-sensitive-value\"}",
+    "expected": [
+      "SECRET_GENERIC"
+    ],
+    "absent": []
+  },
+  {
+    "name": "duplicate escaped server",
+    "path": "mcp.json",
+    "text": "{\"mcpServers\":{\"a\":{},\"\\u0061\":{}}}",
+    "expected": [
+      "DUPLICATE_NAME"
+    ],
+    "absent": []
+  },
+  {
+    "name": "duplicate tools",
+    "path": "mcp.json",
+    "text": "{\"tools\":[{\"name\":\"search\"},{\"name\":\"search\"}]}",
+    "expected": [
+      "DUPLICATE_NAME"
+    ],
+    "absent": []
+  },
+  {
+    "name": "invalid trailing comma",
+    "path": "mcp.json",
+    "text": "{\"a\":1,}",
+    "expected": [
+      "INVALID_JSON"
+    ],
+    "absent": []
+  },
+  {
+    "name": "invalid number",
+    "path": "mcp.json",
+    "text": "{\"a\":01}",
+    "expected": [
+      "INVALID_JSON"
+    ],
+    "absent": []
+  },
+  {
+    "name": "invalid root",
+    "path": "mcp.json",
+    "text": "[]",
+    "expected": [
+      "INVALID_MCP"
+    ],
+    "absent": []
+  },
+  {
+    "name": "shell execution",
+    "path": "mcp.json",
+    "text": "{\"mcpServers\":{\"a\":{\"command\":\"bash\",\"args\":[\"-c\",\"echo ok; rm -rf /\"]}}}",
+    "expected": [
+      "SHELL_EXECUTION",
+      "DANGEROUS_COMMAND",
+      "COMMAND_INJECTION"
+    ],
+    "absent": []
+  },
+  {
+    "name": "flag",
+    "path": "mcp.json",
+    "text": "{\"command\":\"docker\",\"args\":[\"--privileged\"]}",
+    "expected": [
+      "DANGEROUS_FLAG"
+    ],
+    "absent": []
+  },
+  {
+    "name": "http remote",
+    "path": "mcp.json",
+    "text": "{\"url\":\"http://public.example/mcp\"}",
+    "expected": [
+      "INSECURE_URL"
+    ],
+    "absent": []
+  },
+  {
+    "name": "loopback",
+    "path": "mcp.json",
+    "text": "{\"url\":\"http://127.0.0.1:3000/mcp\"}",
+    "expected": [],
+    "absent": [
+      "INSECURE_URL"
+    ]
+  },
+  {
+    "name": "loopback prefix attack",
+    "path": "mcp.json",
+    "text": "{\"url\":\"http://localhost.attacker.example/mcp\"}",
+    "expected": [
+      "INSECURE_URL"
+    ],
+    "absent": []
+  },
+  {
+    "name": "safe https",
+    "path": "mcp.json",
+    "text": "{\"url\":\"https://public.example/mcp\"}",
+    "expected": [],
+    "absent": [
+      "INSECURE_URL"
+    ]
+  },
+  {
+    "name": "URL credentials",
+    "path": "mcp.json",
+    "text": "{\"url\":\"https://user:pass@public.example/mcp?token=abc123\"}",
+    "expected": [
+      "URL_CREDENTIALS"
+    ],
+    "absent": []
+  },
+  {
+    "name": "rule document",
+    "path": "AGENTS.md",
+    "text": "Use pnpm. Do not commit secrets.",
+    "expected": [],
+    "absent": [
+      "INVALID_JSON"
+    ]
+  }
+]

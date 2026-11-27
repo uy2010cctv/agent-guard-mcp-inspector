@@ -1,0 +1,63 @@
+{
+  "root": "idea-plugin",
+  "extensions": {
+    "toolWindow": {
+      "classAttribute": "factoryClass",
+      "class": "com.xiatree.agentguard.ide.AgentGuardToolWindowFactory",
+      "base": "ToolWindowFactory",
+      "attributes": [
+        "id",
+        "anchor",
+        "factoryClass",
+        "icon"
+      ]
+    },
+    "localInspection": {
+      "classAttribute": "implementationClass",
+      "class": "com.xiatree.agentguard.ide.AgentGuardInspection",
+      "base": "LocalInspectionTool",
+      "attributes": [
+        "language",
+        "shortName",
+        "displayName",
+        "groupName",
+        "enabledByDefault",
+        "level",
+        "implementationClass"
+      ]
+    },
+    "statusBarWidgetFactory": {
+      "classAttribute": "implementation",
+      "class": "com.xiatree.agentguard.ide.AgentTokenStatusWidgetFactory",
+      "base": "StatusBarWidgetFactory",
+      "attributes": [
+        "id",
+        "implementation"
+      ]
+    },
+    "notificationGroup": {
+      "attributes": [
+        "id",
+        "displayType",
+        "isLogByDefault"
+      ]
+    },
+    "applicationConfigurable": {
+      "classAttribute": "instance",
+      "class": "com.xiatree.agentguard.ide.AgentGuardConfigurable",
+      "base": "Configurable",
+      "attributes": [
+        "id",
+        "parentId",
+        "displayName",
+        "instance"
+      ]
+    }
+  },
+  "actions": {
+    "AgentGuard.RunProjectAudit": "com.xiatree.agentguard.ide.RunProjectAuditAction",
+    "AgentGuard.ExportAuditReport": "com.xiatree.agentguard.ide.ExportAuditReportAction",
+    "AgentGuard.InitializeTemplates": "com.xiatree.agentguard.ide.InitializeTemplatesAction",
+    "AgentGuard.ManageLicense": "com.xiatree.agentguard.ide.ManageLicenseAction"
+  }
+}

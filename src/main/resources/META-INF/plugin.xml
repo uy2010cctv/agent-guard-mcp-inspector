@@ -1,0 +1,56 @@
+<idea-plugin>
+    <id>com.xiatree.agentguard</id>
+    <name>Agent Guard &amp; MCP Inspector</name>
+    <version>1.0.0</version>
+    <vendor url="https://uy2010cctv.github.io/xiatree-ai-tools/">Xiatree Technology</vendor>
+    <description><![CDATA[
+        <p>Review AI Agent instructions and MCP configuration without leaving your IDE.</p>
+        <p><b>Free:</b> single-file credential and command linting, strict JSON validation,
+        multilingual token estimates, configuration navigation and editor quick fixes.</p>
+        <p><b>Pro:</b> repository security and instruction drift audits, custom sensitive terms,
+        configurable token warnings, redacted Markdown/JSON exports and safe starter templates.</p>
+        <p>Offline analysis. No Agent execution, telemetry, configuration upload or remote MCP connection.</p>
+        <p>Pro subscriptions and the official 30-day trial are managed by JetBrains Marketplace.
+        Token counts and instruction drift checks are heuristic estimates.</p>
+    ]]></description>
+    <change-notes><![CDATA[<p>1.0.0: Agent/MCP linting, scope-aware repository audits, token inventory and redacted reports.</p>]]></change-notes>
+    <idea-version since-build="242"/>
+    <depends>com.intellij.modules.platform</depends>
+    <!-- Freemium: optional=true keeps Free features available without an entitlement.
+         Paid-only: optional=false lets the IDE require a license for the whole plugin.
+         Free-only: remove product-descriptor and all Pro licensing/purchase copy.
+         AGUARD is the requested product code; obtain JetBrains approval before commercial submission.
+         The official 30-day trial and USD price are configured in Marketplace Sales Info, not XML. -->
+    <product-descriptor code="AGUARD" release-date="20261127" release-version="20261" optional="true"/>
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Agent Guard" anchor="right" factoryClass="com.xiatree.agentguard.ide.AgentGuardToolWindowFactory"
+                    icon="/icons/agentGuard.svg"/>
+        <localInspection language="ANY" shortName="AgentGuard" displayName="Agent Guard configuration security"
+                         groupName="Agent Guard" enabledByDefault="true" level="WARNING"
+                         implementationClass="com.xiatree.agentguard.ide.AgentGuardInspection"/>
+        <statusBarWidgetFactory id="AgentGuardTokens" implementation="com.xiatree.agentguard.ide.AgentTokenStatusWidgetFactory"/>
+        <notificationGroup id="Agent Guard" displayType="BALLOON" isLogByDefault="true"/>
+        <applicationConfigurable id="com.xiatree.agentguard.settings" parentId="tools" displayName="Agent Guard"
+                                 instance="com.xiatree.agentguard.ide.AgentGuardConfigurable"/>
+    </extensions>
+    <actions>
+        <action id="AgentGuard.RunProjectAudit" class="com.xiatree.agentguard.ide.RunProjectAuditAction"
+                text="Audit Agent Configurations" description="Scan the current Agent file or audit the repository with Pro">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action id="AgentGuard.ExportAuditReport" class="com.xiatree.agentguard.ide.ExportAuditReportAction"
+                text="Export Agent Guard Report" description="Export a redacted Markdown audit report with Pro">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action id="AgentGuard.InitializeTemplates" class="com.xiatree.agentguard.ide.InitializeTemplatesAction"
+                text="Initialize Agent Guard Templates" description="Create missing secure Agent and MCP configurations with Pro">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action id="AgentGuard.ManageLicense" class="com.xiatree.agentguard.ide.ManageLicenseAction"
+                text="Manage Agent Guard License" description="Activate an official trial or Marketplace subscription">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

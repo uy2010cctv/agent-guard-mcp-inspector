@@ -1,0 +1,51 @@
+name: Build and verify Agent Guard
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent-guard-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline static contracts
+        run: python3 -B scripts/static_verify.py
+      - name: Validator regression tests
+        run: python3 -B -m unittest discover -s scripts -p 'test_static_verify.py' -v
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+      - name: JUnit 5, package, and JetBrains Plugin Verifier
+        run: gradle --no-daemon --stacktrace test buildPlugin verifyPlugin
+      - name: Upload validated Marketplace ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-guard-marketplace-zip
+          path: build/distributions/*.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload test and compatibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-reports
+          path: |
+            build/reports/tests/
+            build/test-results/
+            build/reports/pluginVerifier/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "SECRET_OPENAI",
+    "pattern": "\\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}"
+  },
+  {
+    "id": "SECRET_ANTHROPIC",
+    "pattern": "\\bsk-ant-[A-Za-z0-9_-]{20,}"
+  },
+  {
+    "id": "SECRET_GITHUB",
+    "pattern": "\\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})"
+  },
+  {
+    "id": "SECRET_AWS",
+    "pattern": "\\b(?:AKIA|ASIA)[A-Z0-9]{16}\\b"
+  },
+  {
+    "id": "SECRET_SLACK",
+    "pattern": "\\bxox[baprs]-[A-Za-z0-9-]{10,}"
+  },
+  {
+    "id": "SECRET_STRIPE",
+    "pattern": "\\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}"
+  },
+  {
+    "id": "SECRET_BEARER",
+    "pattern": "(?i)\\bBearer[ \\t]+[A-Za-z0-9._~+/-]{12,}={0,2}"
+  },
+  {
+    "id": "SECRET_GENERIC",
+    "pattern": "(?i)(?<![A-Z0-9_])[\"']?(?:[A-Z0-9_]*(?:api[_-]?key|token|password|passwd|secret|authorization|credential)[A-Z0-9_]*)[\"']?\\s*[:=]\\s*[\"']([^\"'\\r\\n]{4,})[\"']"
+  },
+  {
+    "id": "DANGEROUS_COMMAND",
+    "pattern": "(?i)(?:\\brm\\s+-[a-z]*r[a-z]*f[a-z]*\\s+(?:/|~)|\\bcurl\\b[^\\r\\n|]*\\|\\s*(?:ba)?sh\\b|\\bwget\\b[^\\r\\n|]*\\|\\s*(?:ba)?sh\\b|\\b(?:sudo|eval)\\s|\\bchmod\\s+777\\b|\\b(?:powershell|pwsh)\\b[^\\r\\n]*-(?:enc|encodedcommand|executionpolicy)\\b)"
+  },
+  {
+    "id": "DANGEROUS_FLAG",
+    "pattern": "(?i)(?:--(?:dangerously-skip-permissions|disable-security|no-sandbox|allow-all|privileged|allow-run|allow-write)(?:\\b|=)|--(?:allow|allowed)-tools\\s+\\*|--(?:host|bind)(?:[ =]+)0\\.0\\.0\\.0|(?:^|\\s)-y(?:\\s|$))"
+  }
+]

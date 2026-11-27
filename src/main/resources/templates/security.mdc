@@ -1,0 +1,5 @@
+---
+description: Repository safety and evidence requirements
+alwaysApply: true
+---
+Never commit secrets or credentials. Never execute remote scripts through a shell. Keep sandboxing and TLS checks enabled. Review MCP executable provenance before enabling a server. Preserve unrelated user work and report verification evidence honestly. Follow AGENTS.md for repository-specific build and test instructions.

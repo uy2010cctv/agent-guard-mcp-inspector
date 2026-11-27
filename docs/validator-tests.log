@@ -1,0 +1,18 @@
+test_broken_delimiters (test_static_verify.LexicalTests.test_broken_delimiters) ... ok
+test_strings_comments_and_interpolations (test_static_verify.LexicalTests.test_strings_comments_and_interpolations) ... ok
+test_baseline (test_static_verify.MutationTests.test_baseline) ... ok
+test_icon_dimensions (test_static_verify.MutationTests.test_icon_dimensions) ... ok
+test_jdk_mismatch (test_static_verify.MutationTests.test_jdk_mismatch) ... ok
+test_kotlin_imbalance (test_static_verify.MutationTests.test_kotlin_imbalance) ... ok
+test_license_bypass (test_static_verify.MutationTests.test_license_bypass) ... ok
+test_mismatched_package (test_static_verify.MutationTests.test_mismatched_package) ... ok
+test_missing_class (test_static_verify.MutationTests.test_missing_class) ... ok
+test_product_code (test_static_verify.MutationTests.test_product_code) ... ok
+test_security_vector_regression (test_static_verify.MutationTests.test_security_vector_regression) ... ok
+test_suppressed_ci_failure (test_static_verify.MutationTests.test_suppressed_ci_failure) ... ok
+test_unknown_extension (test_static_verify.MutationTests.test_unknown_extension) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.307s
+
+OK
