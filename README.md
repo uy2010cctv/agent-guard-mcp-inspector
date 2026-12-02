@@ -75,11 +75,11 @@ All configuration analysis runs locally. The plugin does not execute configured 
 <!-- apify-oss-referral:start -->
 ---
 
-## Cloud Scraping & AI Agent Data Tools (Apify)
+## Cloud Scraping & AI Agent Data Tools (LichenAgent · Apify)
 
-Need reliable zero-cookie web data for AI agents, n8n, or market research? Try our **14 live Pay-Per-Event Actors on [Apify Cloud](https://apify.com/flowery_bluebird_jay?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector)** (starts at **$1.50 / 1,000 items**, free preview included, MCP-ready):
+Need reliable zero-cookie web data for AI agents, n8n, or market research? Try our **19 live Pay-Per-Event Actors on [Apify Cloud](https://apify.com/flowery_bluebird_jay?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector)** (starts at **$1.50 / 1,000 items**, free preview included, MCP-ready):
 
 - **China E-Commerce & Social (Zero Cookies):** [1688 Wholesale & Factories](https://apify.com/flowery_bluebird_jay/cn-1688-wholesale-supplier-scraper?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector) · [Taobao & Tmall](https://apify.com/flowery_bluebird_jay/cn-taobao-tmall-product-scraper?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector) · [Xiaohongshu / RedNote](https://apify.com/flowery_bluebird_jay/cn-xiaohongshu-rednote-scraper?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector) · [Douyin Search & Comments](https://apify.com/flowery_bluebird_jay/cn-douyin-search-comments-scraper?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector) · [Douyin AI Subtitles SRT/VTT](https://apify.com/flowery_bluebird_jay/douyin-ai-transcript-subtitles?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector)
-- **Global B2B & GovCon:** [SAM.gov Federal Contracts & RFPs](https://apify.com/flowery_bluebird_jay/sam-gov-contracts-scraper?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector) · [Browse all 14 Live Actors](https://apify.com/flowery_bluebird_jay?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector)
-- **Claude / Cursor / Windsurf MCP Server (MIT, zero deps):** [uy2010cctv/apify-cn-data-mcp](https://github.com/uy2010cctv/apify-cn-data-mcp)
+- **Global B2B & GovCon:** [SAM.gov Federal Contracts & RFPs](https://apify.com/flowery_bluebird_jay/sam-gov-contracts-scraper?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector) · [Browse all 19 Live Actors](https://apify.com/flowery_bluebird_jay?utm_source=github&utm_medium=oss_readme&utm_campaign=apify_oss_agent-guard-mcp-inspector)
+- **Claude / Cursor / Windsurf MCP Server (MIT, zero deps):** [uy2010cctv/apify-cn-data-mcp](https://github.com/uy2010cctv/apify-cn-data-mcp) · **Portal:** [lichenagent.com](https://lichenagent.com/)
 <!-- apify-oss-referral:end -->
